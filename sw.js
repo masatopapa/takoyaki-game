@@ -1,4 +1,6 @@
-const CACHE = 'takoyaki-game-v7';
+const CACHE = 'takoyaki-game-v8';
+// 同じ masatopapa.github.io のほかのゲームと保存場所を共有しているので、消すのは自分の古い版だけ
+const PREFIX = 'takoyaki-game-';
 const ASSETS = ['./', './index.html', './browser.html', './game.html', './okane.html', './saikoro.html', './rule.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-192.png', './icon-maskable-512.png', './favicon-48.png', './apple-touch-icon.png', './dao-logo.png'];
 
 self.addEventListener('install', (e) => {
@@ -8,7 +10,7 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith(PREFIX) && k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
